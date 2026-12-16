@@ -28,6 +28,7 @@ class AdminUserSeeder extends Seeder
             [
                 'name' => 'Administrator Poliban',
                 'role' => 'admin',
+                'is_active' => true,
                 'password' => Hash::make($password),
                 'email_verified_at' => now(),
             ]
