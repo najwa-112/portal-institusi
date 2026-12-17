@@ -245,6 +245,23 @@ class PublicPortalController extends Controller
             return null;
         }
 
+        if (filter_var($path, FILTER_VALIDATE_URL)) {
+            return $path;
+        }
+
+        $disk = (string) config('filesystems.default', 'public');
+        $storage = Storage::disk($disk);
+
+        // S3/Supabase: prefer configured disk URL (AWS_URL) when available.
+        if (method_exists($storage, 'url')) {
+            $url = $storage->url($path);
+
+            // Some local setups may return a relative path; fall back to /storage.
+            if (filter_var($url, FILTER_VALIDATE_URL)) {
+                return $url;
+            }
+        }
+
         return Storage::disk('public')->url($path);
     }
 

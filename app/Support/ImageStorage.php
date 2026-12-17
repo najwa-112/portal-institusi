@@ -9,11 +9,19 @@ use Illuminate\Support\Facades\Storage;
 class ImageStorage
 {
     /**
-     * Store a new uploaded image on the public disk.
+     * Disk used for content images (configured via FILESYSTEM_DISK).
+     */
+    public static function disk(): string
+    {
+        return (string) config('filesystems.default', 'public');
+    }
+
+    /**
+     * Store a new uploaded image on the configured disk.
      */
     public static function store(UploadedFile $file, string $directory): string
     {
-        $path = $file->store($directory, 'public');
+        $path = $file->store($directory, ['disk' => self::disk(), 'visibility' => 'public']);
 
         if ($path === false) {
             throw new \RuntimeException('Gagal menyimpan file gambar.');
@@ -38,7 +46,7 @@ class ImageStorage
             $result = DB::transaction($callback);
         } catch (\Throwable $e) {
             if ($newPath !== null) {
-                Storage::disk('public')->delete($newPath);
+                Storage::disk(self::disk())->delete($newPath);
             }
 
             throw $e;
@@ -72,7 +80,7 @@ class ImageStorage
             }
         }
 
-        Storage::disk('public')->delete($path);
+        Storage::disk(self::disk())->delete($path);
     }
 
     /**
