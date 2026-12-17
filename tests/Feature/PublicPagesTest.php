@@ -2,10 +2,23 @@
 
 namespace Tests\Feature;
 
+use App\Models\Post;
+use App\Models\User;
+use Database\Seeders\PortalContentSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class PublicPagesTest extends TestCase
 {
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->seed(PortalContentSeeder::class);
+    }
+
     public function test_home_page_renders_public_sections_and_navigation(): void
     {
         $response = $this->get(route('home'));
@@ -29,8 +42,8 @@ class PublicPagesTest extends TestCase
         $response->assertStatus(200);
         $response->assertSee('Profil Kampus');
         $response->assertSee('Sejarah Politeknik Negeri Banjarmasin');
-        $response->assertSee('Visi Institusi');
-        $response->assertSee('Misi Institusi');
+        $response->assertSee('Visi');
+        $response->assertSee('Misi');
     }
 
     public function test_study_programs_page_renders_departments_and_programs(): void
@@ -39,7 +52,7 @@ class PublicPagesTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertSee('Program Studi');
-        $response->assertSee('PRODI-01 [Placeholder]');
+        $response->assertSee('Teknik Sipil');
     }
 
     public function test_facilities_page_renders_campus_facilities(): void
@@ -53,6 +66,22 @@ class PublicPagesTest extends TestCase
 
     public function test_news_index_supports_pagination_and_search(): void
     {
+        $author = User::factory()->admin()->create();
+        Post::factory()->count(4)->published()->create([
+            'user_id' => $author->id,
+            'type' => 'berita',
+            'category' => 'Akademik',
+        ]);
+        Post::factory()->published()->create([
+            'user_id' => $author->id,
+            'type' => 'berita',
+            'title' => 'Pembaruan Laboratorium Komputer Kampus',
+            'slug' => 'pembaruan-laboratorium-komputer-kampus',
+            'excerpt' => 'Informasi pembaruan laboratorium komputer.',
+            'body' => 'Konten laboratorium.',
+            'published_at' => now(),
+        ]);
+
         $pageOne = $this->get(route('news.index'));
         $pageOne->assertStatus(200);
         $pageOne->assertSee('Halaman 1 dari 2');
@@ -63,7 +92,7 @@ class PublicPagesTest extends TestCase
 
         $searchResult = $this->get(route('news.index', ['q' => 'Laboratorium']));
         $searchResult->assertStatus(200);
-        $searchResult->assertSee('Pembaruan Sarana Praktikum dan Laboratorium Vokasi Kampus');
+        $searchResult->assertSee('Pembaruan Laboratorium Komputer Kampus');
 
         $emptyResult = $this->get(route('news.index', ['q' => 'katakuncitidakditemukan123']));
         $emptyResult->assertStatus(200);
@@ -72,7 +101,7 @@ class PublicPagesTest extends TestCase
 
     public function test_news_detail_page_renders_article_and_returns_404_for_unknown_slug(): void
     {
-        $slug = 'pembukaan-semester-baru-politeknik-negeri-banjarmasin-contoh';
+        $slug = 'persiapan-perkuliahan-semester-baru-poliban';
 
         $response = $this->get(route('news.show', $slug));
         $response->assertStatus(200);

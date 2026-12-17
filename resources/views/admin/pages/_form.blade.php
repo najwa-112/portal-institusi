@@ -1,0 +1,9 @@
+﻿@php($p = $page ?? null)
+<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+<div class="md:col-span-2"><label class="block text-label-md mb-1.5">Judul *</label><input name="title" value="{{ old('title',$p->title ?? '') }}" required class="w-full rounded-[8px] border border-outline-variant px-3.5 py-2.5 text-body-md"></div>
+<div><label class="block text-label-md mb-1.5">Slug (opsional)</label><input name="slug" value="{{ old('slug',$p->slug ?? '') }}" class="w-full rounded-[8px] border border-outline-variant px-3.5 py-2.5 text-body-md"></div>
+<div><label class="block text-label-md mb-1.5">Section</label><input name="section" value="{{ old('section',$p->section ?? '') }}" placeholder="profil / sambutan / visi-misi" class="w-full rounded-[8px] border border-outline-variant px-3.5 py-2.5 text-body-md"></div>
+<div><label class="block text-label-md mb-1.5">Gambar</label><input type="file" name="image" accept="image/*" class="w-full rounded-[8px] border border-outline-variant px-3.5 py-2.5 text-body-md bg-surface-container-lowest">@if(!empty($p?->image_path))<label class="mt-2 inline-flex items-center gap-2 text-body-sm"><input type="checkbox" name="remove_image" value="1"> Hapus gambar</label>@endif</div>
+<div class="flex items-center gap-2 pt-7"><input type="checkbox" name="is_published" value="1" @checked(old('is_published',$p->is_published ?? true)) id="is_published"><label for="is_published" class="text-body-md">Terbitkan</label></div>
+<div class="md:col-span-2"><label class="block text-label-md mb-1.5">Konten</label><textarea name="content" rows="10" class="w-full rounded-[8px] border border-outline-variant px-3.5 py-2.5 text-body-md">{{ old('content',$p->content ?? '') }}</textarea><p class="mt-1 text-body-sm text-on-surface-variant">Untuk halaman profil, pisahkan paragraf dengan baris kosong.</p></div>
+</div>

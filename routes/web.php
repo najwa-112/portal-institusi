@@ -1,6 +1,14 @@
 <?php
 
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\FacilityController;
+use App\Http\Controllers\Admin\HeroSlideController;
+use App\Http\Controllers\Admin\PageController;
+use App\Http\Controllers\Admin\PostController;
+use App\Http\Controllers\Admin\SiteLinkController;
+use App\Http\Controllers\Admin\StudentAchievementController;
+use App\Http\Controllers\Admin\StudyProgramController;
+use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\PublicPortalController;
@@ -26,7 +34,18 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', fn () => redirect()->route('admin.dashboard'));
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
+    Route::middleware('role:admin,editor')->group(function () {
+        Route::resource('posts', PostController::class)->except('show');
+    });
+
     Route::middleware('role:admin')->group(function () {
-        Route::get('/users', [UserController::class, 'index'])->name('users.index');
+        Route::resource('pages', PageController::class)->except('show');
+        Route::resource('study-programs', StudyProgramController::class)->except('show');
+        Route::resource('facilities', FacilityController::class)->except('show');
+        Route::resource('hero-slides', HeroSlideController::class)->except('show');
+        Route::resource('testimonials', TestimonialController::class)->except('show');
+        Route::resource('site-links', SiteLinkController::class)->except('show');
+        Route::resource('student-achievements', StudentAchievementController::class)->except('show');
+        Route::resource('users', UserController::class)->except('show');
     });
 });

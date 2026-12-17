@@ -1,4 +1,4 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
 @section('title', 'Beranda')
 
@@ -35,7 +35,7 @@
 
                             <div class="pt-2 flex flex-wrap items-center gap-3">
                                 <a
-                                    href="{{ route($slide['cta_route']) }}"
+                                    href="{{ $slide['cta_url'] }}"
                                     class="inline-flex items-center gap-2 rounded-[8px] bg-accent text-on-accent px-5 py-2.5 text-label-lg hover:bg-tertiary-container transition-colors duration-150 focus:outline-2 focus:outline-accent"
                                 >
                                     <span>{{ $slide['cta_label'] }}</span>
@@ -45,7 +45,7 @@
                                 </a>
 
                                 <a
-                                    href="{{ route($slide['secondary_route']) }}"
+                                    href="{{ $slide['secondary_url'] }}"
                                     class="inline-flex items-center gap-2 rounded-[8px] border border-on-primary-container/40 bg-primary-container/60 text-on-primary px-5 py-2.5 text-label-lg hover:bg-primary-container transition-colors duration-150 focus:outline-2 focus:outline-accent"
                                 >
                                     <span>{{ $slide['secondary_label'] }}</span>
@@ -55,21 +55,26 @@
 
                         <div class="lg:col-span-5">
                             <div class="h-60 md:h-72 rounded-lg bg-primary-container border border-on-primary-container/20 p-6 flex flex-col items-center justify-center text-center relative overflow-hidden">
-                                <div class="absolute inset-0 opacity-20" aria-hidden="true">
-                                    <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 400 260" preserveAspectRatio="none">
-                                        <circle cx="330" cy="40" r="100" stroke="#F6BE2C" stroke-width="1.5" />
-                                        <circle cx="70" cy="220" r="85" stroke="currentColor" stroke-width="1.5" />
-                                    </svg>
-                                </div>
-                                <div class="relative z-10 space-y-2">
-                                    <div class="w-12 h-12 mx-auto rounded-full bg-accent/15 text-accent flex items-center justify-center">
-                                        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5z" />
+                                @if (!empty($slide['image_url']))
+                                    <img src="{{ $slide['image_url'] }}" alt="{{ $slide['title'] }}" class="absolute inset-0 w-full h-full object-cover">
+                                    <div class="absolute inset-0 bg-primary/35"></div>
+                                @else
+                                    <div class="absolute inset-0 opacity-20" aria-hidden="true">
+                                        <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 400 260" preserveAspectRatio="none">
+                                            <circle cx="330" cy="40" r="100" stroke="#F6BE2C" stroke-width="1.5" />
+                                            <circle cx="70" cy="220" r="85" stroke="currentColor" stroke-width="1.5" />
                                         </svg>
                                     </div>
-                                    <p class="text-title-sm text-on-primary">Placeholder Visual Slide {{ $index + 1 }}</p>
-                                    <p class="text-body-sm text-on-primary-container">Politeknik Negeri Banjarmasin (Data Contoh)</p>
-                                </div>
+                                    <div class="relative z-10 space-y-2">
+                                        <div class="w-12 h-12 mx-auto rounded-full bg-accent/15 text-accent flex items-center justify-center">
+                                            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5z" />
+                                            </svg>
+                                        </div>
+                                        <p class="text-title-sm text-on-primary">Sorotan Kampus</p>
+                                        <p class="text-body-sm text-on-primary-container">Politeknik Negeri Banjarmasin</p>
+                                    </div>
+                                @endif
                             </div>
                         </div>
                     </div>
@@ -125,17 +130,21 @@
             <x-section-title
                 eyebrow="Sambutan Institusi"
                 title="Sambutan Pimpinan"
-                subtitle="Pesan penyambutan pimpinan kampus (menggunakan data contoh / placeholder)."
+                subtitle="Pesan penyambutan pimpinan Politeknik Negeri Banjarmasin."
             />
 
             <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 items-center">
                 <div class="lg:col-span-4">
-                    <div class="aspect-[4/3] lg:aspect-square rounded-md bg-primary-container text-on-primary-container flex flex-col items-center justify-center p-6 text-center">
-                        <svg class="w-16 h-16 text-accent mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
-                        </svg>
-                        <p class="text-title-sm text-on-primary">{{ $leaderGreeting['photo_label'] }}</p>
-                        <p class="text-body-sm text-on-primary-container mt-1">Politeknik Negeri Banjarmasin</p>
+                    <div class="aspect-[4/3] lg:aspect-square rounded-md bg-primary-container text-on-primary-container flex flex-col items-center justify-center p-6 text-center overflow-hidden relative">
+                        @if (!empty($leaderGreeting['image_url']))
+                            <img src="{{ $leaderGreeting['image_url'] }}" alt="{{ $leaderGreeting['name'] }}" class="absolute inset-0 w-full h-full object-cover">
+                        @else
+                            <svg class="w-16 h-16 text-accent mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                            </svg>
+                            <p class="text-title-sm text-on-primary">{{ $leaderGreeting['photo_label'] }}</p>
+                            <p class="text-body-sm text-on-primary-container mt-1">Politeknik Negeri Banjarmasin</p>
+                        @endif
                     </div>
                 </div>
 
@@ -165,7 +174,7 @@
             <x-section-title
                 eyebrow="Informasi Terkini"
                 title="Berita Terbaru"
-                subtitle="Rangkuman berita contoh seputar kegiatan akademik dan kemahasiswaan."
+                subtitle="Informasi kegiatan akademik dan kemahasiswaan Politeknik Negeri Banjarmasin."
                 :actionUrl="route('news.index')"
                 actionLabel="Lihat Semua Berita"
             />
@@ -184,7 +193,7 @@
             <x-section-title
                 eyebrow="Pemberitahuan Kampus"
                 title="Pengumuman"
-                subtitle="Daftar pengumuman contoh untuk sivitas akademika dan masyarakat umum."
+                subtitle="Pengumuman resmi untuk sivitas akademika dan masyarakat umum."
                 :actionUrl="route('news.index')"
                 actionLabel="Arsip Berita & Pengumuman"
             />
@@ -228,7 +237,7 @@
             <x-section-title
                 eyebrow="Suara Sivitas & Mitra"
                 title="Testimoni"
-                subtitle="Testimoni contoh yang disiapkan sebagai placeholder tampilan publik."
+                subtitle="Pengalaman dan pandangan dari mahasiswa, alumni, serta mitra."
             />
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">

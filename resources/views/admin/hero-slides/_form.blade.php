@@ -1,0 +1,13 @@
+﻿@php($p = $heroSlide ?? null)
+<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+<div><label class="block text-label-md mb-1.5">Badge</label><input name="badge" value="{{ old('badge',$p->badge ?? '') }}" class="w-full rounded-[8px] border border-outline-variant px-3.5 py-2.5 text-body-md"></div>
+<div><label class="block text-label-md mb-1.5">Urutan</label><input type="number" min="0" name="sort_order" value="{{ old('sort_order',$p->sort_order ?? 0) }}" class="w-full rounded-[8px] border border-outline-variant px-3.5 py-2.5 text-body-md"></div>
+<div class="md:col-span-2"><label class="block text-label-md mb-1.5">Judul *</label><input name="title" value="{{ old('title',$p->title ?? '') }}" required class="w-full rounded-[8px] border border-outline-variant px-3.5 py-2.5 text-body-md"></div>
+<div class="md:col-span-2"><label class="block text-label-md mb-1.5">Subjudul</label><textarea name="subtitle" rows="3" class="w-full rounded-[8px] border border-outline-variant px-3.5 py-2.5 text-body-md">{{ old('subtitle',$p->subtitle ?? '') }}</textarea></div>
+<div><label class="block text-label-md mb-1.5">Label Tombol Utama</label><input name="cta_label" value="{{ old('cta_label',$p->cta_label ?? '') }}" class="w-full rounded-[8px] border border-outline-variant px-3.5 py-2.5 text-body-md"></div>
+<div><label class="block text-label-md mb-1.5">URL Tombol Utama</label><input name="cta_url" value="{{ old('cta_url',$p->cta_url ?? '') }}" placeholder="/profil atau https://..." class="w-full rounded-[8px] border border-outline-variant px-3.5 py-2.5 text-body-md"></div>
+<div><label class="block text-label-md mb-1.5">Label Tombol Sekunder</label><input name="secondary_label" value="{{ old('secondary_label',$p->secondary_label ?? '') }}" class="w-full rounded-[8px] border border-outline-variant px-3.5 py-2.5 text-body-md"></div>
+<div><label class="block text-label-md mb-1.5">URL Tombol Sekunder</label><input name="secondary_url" value="{{ old('secondary_url',$p->secondary_url ?? '') }}" class="w-full rounded-[8px] border border-outline-variant px-3.5 py-2.5 text-body-md"></div>
+<div><label class="block text-label-md mb-1.5">Gambar</label><input type="file" name="image" accept="image/*" class="w-full rounded-[8px] border border-outline-variant px-3.5 py-2.5 text-body-md bg-surface-container-lowest">@if(!empty($p?->image_path))<label class="mt-2 inline-flex items-center gap-2 text-body-sm"><input type="checkbox" name="remove_image" value="1"> Hapus gambar</label>@endif</div>
+<div class="flex items-center gap-2 pt-7"><input type="checkbox" name="is_active" value="1" @checked(old('is_active',$p->is_active ?? true)) id="is_active"><label for="is_active" class="text-body-md">Aktif</label></div>
+</div>

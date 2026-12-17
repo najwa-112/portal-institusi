@@ -1,0 +1,10 @@
+﻿@php($p = $studentAchievement ?? null)
+<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+<div class="md:col-span-2"><label class="block text-label-md mb-1.5">Judul *</label><input name="title" value="{{ old('title',$p->title ?? '') }}" required class="w-full rounded-[8px] border border-outline-variant px-3.5 py-2.5 text-body-md"></div>
+<div><label class="block text-label-md mb-1.5">Slug (opsional)</label><input name="slug" value="{{ old('slug',$p->slug ?? '') }}" class="w-full rounded-[8px] border border-outline-variant px-3.5 py-2.5 text-body-md"></div>
+<div><label class="block text-label-md mb-1.5">Tipe *</label><select name="type" class="w-full rounded-[8px] border border-outline-variant px-3.5 py-2.5 text-body-md"><option value="prestasi" @selected(old('type',$p->type ?? '')==='prestasi')>Prestasi</option><option value="kegiatan" @selected(old('type',$p->type ?? '')==='kegiatan')>Kegiatan</option></select></div>
+<div><label class="block text-label-md mb-1.5">Tanggal Kegiatan</label><input type="date" name="event_date" value="{{ old('event_date', isset($p->event_date) ? $p->event_date->format('Y-m-d') : '') }}" class="w-full rounded-[8px] border border-outline-variant px-3.5 py-2.5 text-body-md"></div>
+<div><label class="block text-label-md mb-1.5">Gambar</label><input type="file" name="image" accept="image/*" class="w-full rounded-[8px] border border-outline-variant px-3.5 py-2.5 text-body-md bg-surface-container-lowest">@if(!empty($p?->image_path))<label class="mt-2 inline-flex items-center gap-2 text-body-sm"><input type="checkbox" name="remove_image" value="1"> Hapus gambar</label>@endif</div>
+<div class="md:col-span-2"><label class="block text-label-md mb-1.5">Deskripsi</label><textarea name="description" rows="6" class="w-full rounded-[8px] border border-outline-variant px-3.5 py-2.5 text-body-md">{{ old('description',$p->description ?? '') }}</textarea></div>
+<div class="flex items-center gap-2"><input type="checkbox" name="is_published" value="1" @checked(old('is_published',$p->is_published ?? true)) id="is_published"><label for="is_published" class="text-body-md">Terbitkan</label></div>
+</div>

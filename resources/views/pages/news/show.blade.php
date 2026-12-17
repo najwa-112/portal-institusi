@@ -1,4 +1,4 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
 @section('title', $post['title'])
 
@@ -42,11 +42,15 @@
     <article class="py-12 md:py-16">
         <div class="max-w-[1280px] mx-auto px-4 md:px-6">
             <div class="max-w-4xl mx-auto bg-surface-container-lowest border border-outline-variant rounded-md p-6 md:p-8">
-                <div class="h-56 sm:h-72 rounded-md bg-primary-container text-on-primary-container flex flex-col items-center justify-center p-6 text-center mb-8">
-                    <svg class="w-12 h-12 text-accent mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5z" />
-                    </svg>
-                    <p class="text-title-sm text-on-primary">{{ $post['visual_label'] }}</p>
+                <div class="h-56 sm:h-72 rounded-md bg-primary-container text-on-primary-container flex flex-col items-center justify-center p-6 text-center mb-8 overflow-hidden relative">
+                    @if (!empty($post['image_url']))
+                        <img src="{{ $post['image_url'] }}" alt="{{ $post['title'] }}" class="absolute inset-0 w-full h-full object-cover">
+                    @else
+                        <svg class="w-12 h-12 text-accent mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5z" />
+                        </svg>
+                        <p class="text-title-sm text-on-primary">{{ $post['visual_label'] }}</p>
+                    @endif
                 </div>
 
                 <div class="space-y-5 text-body-lg text-on-surface leading-relaxed">
@@ -70,7 +74,6 @@
         </div>
     </article>
 
-    {{-- Berita Terkait --}}
     <section class="bg-surface-container-low py-12 md:py-16 border-t border-outline-variant/60">
         <div class="max-w-[1280px] mx-auto px-4 md:px-6">
             <x-section-title
